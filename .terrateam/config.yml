@@ -1,2 +1,19 @@
+when_modified:
+  autoapply: false
+  autoplan: false
+
+notifications:
+  summary:
+    enabled: true
+    mode: pull_request
+
+workflows:
+  - tag_query: ''
+    plan:
+      - type: run
+        cmd: ['sleep', '20']
+      - type: init
+      - type: plan
+
 engine:
   name: tofu
