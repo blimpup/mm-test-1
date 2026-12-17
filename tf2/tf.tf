@@ -1,2 +1,2 @@
-resource "null_resource" "tf2" {
+resource "null_resource" "changed_by_the_feature_branch" {
 }
