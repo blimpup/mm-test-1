@@ -1,8 +1,7 @@
 #! /usr/bin/env python3
 
-# The bare array: the complete tree as a list of {path, id} pairs.  This is the
-# output form every fixture before the object form ships, and the baseline the
-# object form is compared against.
+# The object form: a complete tree inside a "files" key.  "generator" is a
+# top-level key the server does not know, and the decode must ignore it.
 
 import hashlib
 import json
@@ -22,4 +21,4 @@ for root, dirs, fs in os.walk('./'):
         }
         for f in fs])
 
-print(json.dumps(files))
+print(json.dumps({'files': files, 'generator': 'tree-builder'}))
