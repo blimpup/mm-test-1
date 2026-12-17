@@ -1,8 +1,11 @@
 # [destination_branches] always comes from the config of the default branch,
-# never from the branch of the pull request.  The pull request of this test
-# targets [dest], so without this key the only valid destination is the default
-# branch, [check_valid_destination_branch] answers NOOP, and no plan runs.
+# never from the branch of the pull request.  Without this key the only valid
+# destination is the default branch, so a pull request that targets [dest] gets
+# NOOP from [check_valid_destination_branch] and no plan runs.  Some tests of
+# this fixture open the pull request against the default branch, the rest
+# against [dest], so both are listed.
 destination_branches:
+  - main
   - dest
 
 tree_builder:
