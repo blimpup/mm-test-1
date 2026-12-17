@@ -1,7 +1,10 @@
-# The tree builder of the pull request branch decides for the destination branch as well, so this
-# script also runs against a checkout of the destination branch.  Keep bin/tree-builder on both
-# branches: without it here the destination branch tree build fails.  Same script on both branches
-# so a file that did not change keeps its id.
+# [destination_branches] always comes from the config of the default branch,
+# never from the branch of the pull request.  The pull request of this test
+# targets [dest], so without this key the only valid destination is the default
+# branch, [check_valid_destination_branch] answers NOOP, and no plan runs.
+destination_branches:
+  - dest
+
 tree_builder:
   enabled: true
   script: |
