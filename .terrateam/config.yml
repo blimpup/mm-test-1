@@ -1,13 +1,7 @@
-# [destination_branches] always comes from the config of the default branch,
-# never from the branch of the pull request.  Without this key the only valid
-# destination is the default branch, so a pull request that targets [dest] gets
-# NOOP from [check_valid_destination_branch] and no plan runs.  Some tests of
-# this fixture open the pull request against the default branch, the rest
-# against [dest], so both are listed.
-destination_branches:
-  - main
-  - dest
-
+# The tree builder of the pull request branch decides for the destination branch as well, so this
+# script also runs against a checkout of the destination branch.  Keep bin/tree-builder on both
+# branches: without it here the destination branch tree build fails.  Same script on both branches
+# so a file that did not change keeps its id.
 tree_builder:
   enabled: true
   script: |
