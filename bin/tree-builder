@@ -1,8 +1,15 @@
 #! /usr/bin/env python3
 
-# The bare array: the complete tree as a list of {path, id} pairs.  This is the
-# output form every fixture before the object form ships, and the baseline the
-# object form is compared against.
+# This script answers per checkout.  The tree builder of the pull request branch
+# runs against a checkout of the destination branch as well, so one script
+# answers for both.  The destination branch holds every path, so ./tf1/tf.tf
+# exists there and the complete tree is the answer.
+
+# The working branch deletes ./tf1 and edits ./tf2.  The script claims only
+# ./tf2 changed: ./tf3 and ./bin/tree-builder are not in the answer, so they
+# come from the destination tree.  That is what a partial tree is -- an answer
+# about the entries the script chooses to report -- and not a bug.  An entry
+# with no id says the path is gone.
 
 import hashlib
 import json
@@ -12,14 +19,21 @@ def hash_file(path):
     with open(path, 'rb') as f:
         return hashlib.md5(f.read()).hexdigest()
 
-files = []
-
-for root, dirs, fs in os.walk('./'):
-    files.extend([
-        {
-            'path': os.path.join(root, f),
-            'id': hash_file(os.path.join(root, f)),
-        }
-        for f in fs])
-
-print(json.dumps(files))
+if os.path.exists('./tf1/tf.tf'):
+    files = []
+    for root, dirs, fs in os.walk('./'):
+        files.extend([
+            {
+                'path': os.path.join(root, f),
+                'id': hash_file(os.path.join(root, f)),
+            }
+            for f in fs])
+    print(json.dumps({'files': files}))
+else:
+    print(json.dumps({
+        'files': [
+            {'path': './tf2/tf.tf', 'id': hash_file('./tf2/tf.tf')},
+            {'path': './tf1/tf.tf'},
+        ],
+        'partial': True,
+    }))
