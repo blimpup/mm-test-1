@@ -1,18 +1,10 @@
-# [destination_branches] always comes from the config of the default branch,
-# never from the branch of the pull request.  Without this key the only valid
-# destination is the default branch, so a pull request that targets [dest] gets
-# NOOP from [check_valid_destination_branch] and no plan runs.  Some tests of
-# this fixture open the pull request against the default branch, the rest
-# against [dest], so both are listed.
-destination_branches:
-  - main
-  - dest
-
-tree_builder:
+apply_requirements:
+  checks:
+  - require_ready_for_review_pr: false
+    tag_query: ''
+automerge:
   enabled: true
-  script: |
-    #! /usr/bin/env bash
-    $TERRATEAM_ROOT/bin/tree-builder
-
 engine:
   name: tofu
+when_modified:
+  autoplan_draft_pr: true
