@@ -32,4 +32,4 @@ stages:
 terrateam_job:
   extends: .terrateam_template
   variables:
-    ACTION_BRANCH: 3930-add-partial-repo-tree
+    ACTION_BRANCH: main
