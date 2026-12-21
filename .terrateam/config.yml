@@ -1,4 +1,10 @@
+apply_requirements:
+  checks:
+  - require_ready_for_review_pr: false
+    tag_query: ''
+automerge:
+  enabled: true
 engine:
   name: tofu
 when_modified:
-  autoapply: true
+  autoplan_draft_pr: true
