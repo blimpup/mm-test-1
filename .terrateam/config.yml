@@ -1,5 +1,9 @@
-drift:
-  enabled: false
-  schedule: hourly
+dirs:
+  database:
+    when_modified:
+      depends_on: dir:base
 engine:
   name: tofu
+when_modified:
+  prechecks:
+    - user: ['!terrateam-test-user02']
